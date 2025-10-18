@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+package proto;
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/Lina3386/chat-server/pkg/note;note";
+
+service ChatApi {
+  rpc Create(CreateRequest) returns (CreateResponse);
+  rpc Delete(DeleteRequest) returns (DeleteResponse);
+  rpc SendMessage(SendMessageRequest) returns (SendMessageResponse);
+
+  rpc GetChat(GetChatRequest) returns (GetChatResponse);
+  rpc GetMessages(GetMessagesRequest) returns (GetMessagesResponse);
+}
+
+message GetChatRequest {
+  int64 id = 1;
+}
+
+message GetChatResponse {
+  int64 id = 1;
+  repeated string usernames = 2;
+}
+
+message GetMessagesRequest {
+  int64 chat_id = 1;
+}
+
+message GetMessagesResponse {
+  repeated Message messages = 1;
+}
+
+message Message {
+  int64 id = 1;
+  int64 chat_id = 2;
+  string from = 3;
+  string text = 4;
+  google.protobuf.Timestamp sent_at = 5;
+}
+
+message CreateRequest{
+  repeated string usernames = 1;
+}
+
+message CreateResponse{
+  int64 id = 1;
+}
+
+message DeleteRequest{
+  int64 id = 1;
+}
+
+message DeleteResponse{
+  google.protobuf.Empty empty = 1;
+}
+
+message SendMessageRequest{
+  int64 chat_id = 1;
+  string from = 2;
+  string text = 3;
+  google.protobuf.Timestamp timestamp = 4;
+}
+
+message  SendMessageResponse{
+  google.protobuf.Empty empty = 1;
+}
