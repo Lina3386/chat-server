@@ -613,7 +613,7 @@ const file_user_proto_rawDesc = "" +
 	"\x06Delete\x12\x14.proto.DeleteRequest\x1a\x15.proto.DeleteResponse\x12D\n" +
 	"\vSendMessage\x12\x19.proto.SendMessageRequest\x1a\x1a.proto.SendMessageResponse\x128\n" +
 	"\aGetChat\x12\x15.proto.GetChatRequest\x1a\x16.proto.GetChatResponse\x12D\n" +
-	"\vGetMessages\x12\x19.proto.GetMessagesRequest\x1a\x1a.proto.GetMessagesResponseB/Z-github.com/Lina3386/chat-server/pkg/note;noteb\x06proto3"
+	"\vGetMessages\x12\x19.proto.GetMessagesRequest\x1a\x1a.proto.GetMessagesResponseB/Z-github.com/Lina3386/chat-server/pkg/chat;noteb\x06proto3"
 
 var (
 	file_user_proto_rawDescOnce sync.Once
